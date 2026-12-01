@@ -1,10 +1,12 @@
 import { WirthMarkovCsvReader} from "../lib/stream/reader/csv_reader.js";
+import { fileURLToPath } from 'node:url';
 
 import {
     BORROWED
 } from '../lib/worker/shared_layout.js';
 
-const csv_reader =  new WirthMarkovCsvReader("/home/kshakirov/Documents/resources/test_4_buffers.csv");
+const fixture = fileURLToPath(new URL('./fixtures/test_4_buffers.csv', import.meta.url));
+const csv_reader = new WirthMarkovCsvReader(fixture);
 
 csv_reader.on('data', (chunk)=> {
     if(chunk.type== BORROWED){
