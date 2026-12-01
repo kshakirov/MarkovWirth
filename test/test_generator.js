@@ -1,5 +1,5 @@
 import assert from "node:assert";
-import {csv_async_generator} from "../lib/worker/csv_async_generator.js"
+import {csv_async_generator} from "../lib/adapters/csv_async_generator.js"
 import {OWNED,BORROWED} from "../lib/worker/shared_layout.js"
 import { fileURLToPath } from 'node:url';
 

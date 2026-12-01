@@ -72,7 +72,7 @@ The project currently includes:
 - A shared-memory cassette protocol.
 - Worker-based execution using `SharedArrayBuffer` and `Atomics`.
 - An asynchronous generator.
-- A Node.js `Readable` adapter under active development.
+- A working Node.js `Readable` adapter.
 - Explicit `OWNED` and `BORROWED` memory contracts.
 
 ### Roadmap
@@ -159,7 +159,7 @@ CSV является первым практическим применение�
 - Кассетный протокол обмена через общую память.
 - Исполнение в Worker с использованием `SharedArrayBuffer` и `Atomics`.
 - Асинхронный генератор.
-- Адаптер Node.js `Readable`, находящийся в разработке.
+- Работающий адаптер Node.js `Readable`.
 - Явные контракты памяти `OWNED` и `BORROWED`.
 
 ### Перспективы развития
