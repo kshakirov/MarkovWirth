@@ -1,17 +1,40 @@
 import { WirthMarkovCsvReader} from "../lib/stream/reader/csv_reader.js";
 import { fileURLToPath } from 'node:url';
+import assert from "node:assert";
 
 import {
-    BORROWED
+    BORROWED,OWNED
 } from '../lib/worker/shared_layout.js';
 
 const fixture = fileURLToPath(new URL('./fixtures/test_4_buffers.csv', import.meta.url));
 const csv_reader = new WirthMarkovCsvReader(fixture);
+let borrowed =0,
+    owned=0,
+    other =0;
+csv_reader.on('data', (cassette)=> {
 
-csv_reader.on('data', (chunk)=> {
-    if(chunk.type== BORROWED){
+    assert(cassette.hasOwnProperty("tape"));
+    assert(cassette.hasOwnProperty("data"));
+    if(cassette.type==OWNED){
+	owned++;
+    }
+    else if(cassette.type==BORROWED)
+	borrowed++;
+    else
+	other++;
+    if(cassette.type== BORROWED){
 	csv_reader.releaseCassette();
     }
 
+}).on('end',()=>{
 
-				})
+    assert(borrowed==7);
+    assert(owned==5);
+    assert(other==0);
+}).on('close',()=>{
+    assert(borrowed==7);
+    assert(owned==5);
+    assert(other==0);
+}).on('error',(e)=>{
+    assert(e);
+})
