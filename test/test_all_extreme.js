@@ -98,8 +98,6 @@ function runExtremePropertyTest(iterations = 10000) {
         const caseTuple = t % 2 === 0 
               ? generateTruePositiveTuple(PAYLOAD_SIZE) 
               : generateTrueNegativeTuple(PAYLOAD_SIZE);
-	//console.log(caseTuple.expected)
-	//	console.log(`[СТРОКОВЫЙ СЛИВ]: ${caseTuple.buffer.toString('utf-8')}\n`);
 	try {
 	    [parserState,bufferIndex,itable, itableIndex] =  WirthMarkovFSM(caseTuple.buffer, bufferIndex,itable, itableIndex, parserState );
 	    
@@ -114,7 +112,6 @@ function runExtremePropertyTest(iterations = 10000) {
 		actualResult = true;
 	    }
 	}catch (error){
-	    //console.log(error);
 	}; 
 	
         // // Сверка математического ожидания с реальностью
@@ -125,7 +122,6 @@ function runExtremePropertyTest(iterations = 10000) {
             console.error(`[ДЛИНА БУФЕРА]: ${caseTuple.buffer.length}`);
             console.error(`[СЫРЫЕ БАЙТЫ БУФЕРА]:`, caseTuple.buffer);
             console.error(`[СТРОКОВЫЙ СЛИВ]: ${caseTuple.buffer.toString('utf-8')}\n`);
-	    //	    console.log(parserState,bufferIndex, itableIndex);
             process.exit(1); // Аварийный стоп конвейера
         }
         

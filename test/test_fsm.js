@@ -11,8 +11,6 @@ let bufferIndex = 0,
 // let buffers = [Buffer.from("a,"),Buffer.from("a,b,"), Buffer.from("a,b,c,d\n"), Buffer.from("a,b,c,d\ne,f,g,h\n")];
 // for (let buffer of buffers){
 //     [parserState,bufferIndex,itable, itableIndex] =  WirthMarkovFSM(buffer, bufferIndex,itable, itableIndex, parserState );
-//     console.log(`parserState ${parserState}, bufferIndex ${bufferIndex}, itable, itableIndex ${itableIndex}`);
-//     console.log(itable);
 // }
 
 
@@ -23,8 +21,4 @@ let payload = Buffer.from(`"(e)""""end",qqvgyd,l1n\n`);
 
 for (let i =0;i<= payload.length;i++){
     [parserState,bufferIndex,itable, itableIndex] =  WirthMarkovFSM(payload.subarray(0,i), bufferIndex,itable, itableIndex, parserState );
-    console.log(`parserState ${parserState}, bufferIndex ${bufferIndex}, itable, itableIndex ${itableIndex}`);
-    console.log(itable);
-    console.log(payload.subarray(0,i));
 }
-

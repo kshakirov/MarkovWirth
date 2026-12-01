@@ -36,7 +36,6 @@ function generate3CellComboRow() {
 
     for (let i = 0; i < 3; i++) {
         const baseText = genRandomText(Math.floor(Math.random() * 6) + 1);
-	//console.log(baseText)
         if (isEscaped[i]) {
             // Экранированная ячейка: генерируем внутри от 1 до 3 пар кавычек ""
             const quotePairs = Math.floor(Math.random() * 3) + 1; // 1..3 пар
@@ -77,7 +76,6 @@ function run3CellCombinatorialPbt(iterations = 1) {
 
     for (let t = 0; t < iterations; t++) {
         const { buffer, expectedRow } = generate3CellComboRow();
-	//console.log(`${buffer}`);
 
         let bufferIndex = 0,
             itable = new Int32Array(256),
