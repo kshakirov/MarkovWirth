@@ -1,4 +1,4 @@
-import { WirthMarkovCsvReader} from "../lib/cassette/test_cassette_customer.js";
+import { WirthMarkovCsvReader} from "../lib/adapters/csv_reader.js";
 import { fileURLToPath } from 'node:url';
 import assert from "node:assert";
 
